@@ -1,7 +1,12 @@
-self.addEventListener("install", function (event) {
-	console.log("[ServiceWorker] Install");
+self.addEventListener("activate", () => {
+	console.log("claiming");
+	self.clients.claim();
 });
 
-self.addEventListener("activate", (event) => {
-	console.log("[ServiceWorker] Activate");
+self.addEventListener("message", async () => {
+	const clientArray = await self.clients.matchAll();
+	console.log(`client list: ${clientArray.length}`);
+	for (const client of clientArray) {
+		console.log(client.url);
+	}
 });
